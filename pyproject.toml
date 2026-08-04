@@ -1,0 +1,90 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unified-av-dataset-toolkit"
+version = "0.1.0"
+description = "统一自动驾驶数据集工具箱：将多种数据集转换为标准格式，支持3D目标检测与3D车道线"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [
+    { name = "Unified AV Dataset Toolkit Contributors" },
+]
+keywords = [
+    "autonomous-driving",
+    "dataset",
+    "kitti",
+    "argoverse",
+    "once",
+    "openlane",
+    "3d-object-detection",
+    "lane-detection",
+    "data-converter",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Image Recognition",
+]
+
+dependencies = [
+    "numpy>=1.21",
+    "opencv-python>=4.5",
+    "scipy>=1.7",
+    "tqdm>=4.62",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=3.0",
+    "ruff>=0.1",
+    "black>=23.0",
+    "isort>=5.10",
+    "mypy>=1.0",
+]
+openlanev2 = [
+    # OpenLane-V2 SDK 需要单独安装
+    # pip install openlanev2
+]
+
+[project.scripts]
+uavdt = "unified_av_dataset_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "D",   # pydocstyle
+]
+ignore = [
+    "D100",  # Missing docstring in public module
+    "D104",  # Missing docstring in public package
+    "E501",  # Line too long (handled by formatter)
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
